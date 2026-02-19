@@ -1,10 +1,12 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { AppProvider } from './context/AppContext'
 import Home from './pages/Home'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Projects from './pages/Projects'
 import ProjectDetails from './pages/ProjectDetails'
 import Backend from './pages/Backend'
+import Analytics from './pages/Analytics'
 import MuiVsBootstrap from './pages/react-class/MuiVsBootstrap'
 import Header from './components/Header'
 import NotFound from './components/NotFound'
@@ -12,22 +14,25 @@ import './App.css'
 
 function App() {
   return (
-    <Router>
-      <Header />
-      
-      <main style={mainStyle}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:id" element={<ProjectDetails />} />
-          <Route path="/backend" element={<Backend />} />
-          <Route path="/react-class" element={<MuiVsBootstrap />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-    </Router>
+    <AppProvider>
+      <Router>
+        <Header />
+        
+        <main style={mainStyle}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:id" element={<ProjectDetails />} />
+            <Route path="/backend" element={<Backend />} />
+            <Route path="/analytics" element={<Analytics />} />
+            <Route path="/react-class" element={<MuiVsBootstrap />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+      </Router>
+    </AppProvider>
   )
 }
 

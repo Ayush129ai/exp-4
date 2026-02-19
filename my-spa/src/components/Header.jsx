@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom'
+import { useAppContext } from '../context/useAppContext'
 
 function Header() {
+  const { state } = useAppContext()
+
+  const cartBadge = state.cart.reduce((sum, item) => sum + item.quantity, 0)
+  const favoritesBadge = state.favorites.length
+
   return (
     <header style={headerStyle}>
       <div style={containerStyle}>
@@ -14,7 +20,22 @@ function Header() {
           <Link to="/projects" style={linkStyle}>Projects</Link>
           <Link to="/react-class" style={linkStyle}>React Class</Link>
           <Link to="/backend" style={linkStyle}>Backend</Link>
+          <Link to="/analytics" style={linkStyle}>
+            Analytics {cartBadge > 0 && <span style={badgeStyle}>{cartBadge}</span>}
+          </Link>
         </nav>
+
+        <div style={statusBarStyle}>
+          <span style={statusItemStyle}>
+            🛒 Cart: {cartBadge} item{cartBadge !== 1 ? 's' : ''}
+          </span>
+          <span style={statusItemStyle}>
+            ❤️ Favorites: {favoritesBadge}
+          </span>
+          <span style={statusItemStyle}>
+            🌓 Theme: {state.theme.toUpperCase()}
+          </span>
+        </div>
       </div>
     </header>
   )
@@ -53,7 +74,35 @@ const linkStyle = {
   color: 'white',
   marginRight: '1rem',
   textDecoration: 'none',
-  fontSize: '1rem'
+  fontSize: '1.1rem',
+  position: 'relative',
+  transition: 'all 0.3s ease'
+}
+
+const badgeStyle = {
+  backgroundColor: '#e74c3c',
+  color: 'white',
+  borderRadius: '50%',
+  padding: '0.2rem 0.5rem',
+  marginLeft: '0.5rem',
+  fontSize: '0.8rem',
+  fontWeight: 'bold'
+}
+
+const statusBarStyle = {
+  marginTop: '1rem',
+  paddingTop: '1rem',
+  borderTop: '1px solid rgba(255, 255, 255, 0.2)',
+  display: 'flex',
+  justifyContent: 'center',
+  gap: '2rem',
+  fontSize: '0.95rem'
+}
+
+const statusItemStyle = {
+  padding: '0.5rem 1rem',
+  backgroundColor: 'rgba(255, 255, 255, 0.1)',
+  borderRadius: '4px'
 }
 
 export default Header
